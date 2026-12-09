@@ -79,6 +79,14 @@ def test_api_endpoints():
     manifest = client.get("/manifest.json")
     assert manifest.status_code == 200
 
+    robots = client.get("/robots.txt")
+    assert robots.status_code == 200
+    assert "Sitemap:" in robots.text
+
+    sitemap = client.get("/sitemap.xml")
+    assert sitemap.status_code == 200
+    assert "<urlset" in sitemap.text
+
     res = client.post(
         "/api/solve",
         json={"guesses": [{"word": "sabal", "feedback": "GGBBB"}], "top_n": 10},

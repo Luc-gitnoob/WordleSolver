@@ -3,64 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wordle Solver — Free Smart Wordle Helper &amp; Best Next Word Finder</title>
+  <meta name="description" content="Free interactive Wordle Solver with exact duplicate-letter logic and entropy ranking. Enter your Wordle guesses, tap tile colors, and get the best next word suggestions instantly." />
+  <meta name="keywords" content="wordle solver, wordle helper, wordle word finder, best wordle starting words, 5 letter word finder, nyt wordle solver" />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#121213" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="WordleSolver" />
-  <title>Wordle Solver</title>
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Wordle Solver — Smart Wordle Helper" />
+  <meta property="og:description" content="Solve today's Wordle faster with exact duplicate-letter filtering and information-gain word suggestions." />
+  <meta property="og:image" content="/static/icons/icon-512.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Wordle Solver — Smart Wordle Helper" />
+  <meta name="twitter:description" content="Interactive Wordle Solver with exact duplicate-letter logic and entropy ranking." />
+  <meta name="twitter:image" content="/static/icons/icon-512.png" />
+
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/static/icons/icon-192.png" />
   <link rel="stylesheet" href="/static/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Wordle Solver",
+    "description": "Free interactive Wordle Solver with exact duplicate-letter logic and information-gain word suggestions.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-left">
-      <button id="help-btn" class="icon-btn" aria-label="How to use" title="How to use">?</button>
-    </div>
-    <div class="topbar-center">
-      <h1>WORDLE SOLVER</h1>
-    </div>
-    <div class="topbar-right">
-      <button id="install-btn" class="pill-btn hidden" title="Install app">Install</button>
-      <button id="theme-btn" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">◐</button>
-      <button id="reset-btn" class="pill-btn danger" title="Start a new game">New</button>
-    </div>
-  </header>
-
-  <main class="workspace">
-    <section class="board-section">
-      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-
-      <div id="board" class="board" aria-label="Wordle guesses grid"></div>
-
-      <div class="board-actions">
-        <button id="undo-btn" class="action-btn secondary" title="Remove last committed row">Undo Row</button>
-        <button id="solve-btn" class="action-btn primary">Get Suggestions ↵</button>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="help-btn" class="icon-btn" aria-label="How to use" title="How to use">?</button>
+        <button id="undo-btn" class="icon-btn" aria-label="Undo row" title="Undo last row">↩</button>
       </div>
+      <div class="topbar-center">
+        <h1>WORDLE SOLVER</h1>
+      </div>
+      <div class="topbar-right">
+        <button id="install-btn" class="pill-btn hidden" title="Install app">Install</button>
+        <button id="theme-btn" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">◐</button>
+        <button id="reset-btn" class="pill-btn danger" title="Start a new game">New</button>
+      </div>
+    </header>
 
-      <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
-    </section>
+    <main class="workspace">
+      <section class="board-section">
+        <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-    <aside class="suggestions-section" aria-label="Word suggestions">
-      <div class="panel-header">
-        <div>
-          <h2>Suggestions</h2>
-          <p id="match-count" class="subtitle">Loading dictionary…</p>
+        <div class="board-wrap">
+          <div id="board" class="board" aria-label="Wordle guesses grid"></div>
         </div>
-        <span id="status-badge" class="badge">Ready</span>
-      </div>
 
-      <p class="hint-text">Tap a word below to fill the active row, then tap tiles to set Green / Yellow / Grey.</p>
+        <!-- Mobile-only compact live suggestions bar so Board + Suggestions + Keyboard fit in 1 screen -->
+        <div id="mobile-suggestions-bar" class="mobile-suggestions-bar" aria-label="Quick word suggestions">
+          <span id="mobile-match-pill" class="mobile-match-pill">…</span>
+          <div id="mobile-suggestions-strip" class="mobile-suggestions-strip"></div>
+        </div>
 
-      <div id="suggestions-list" class="suggestions-grid"></div>
+        <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+      </section>
 
-      <details class="all-matches-drawer">
-        <summary>Show all matching words (<span id="preview-count">0</span>)</summary>
-        <div id="all-matches-list" class="matches-chips"></div>
-      </details>
-    </aside>
-  </main>
+      <aside class="suggestions-section" aria-label="Word suggestions">
+        <div class="panel-header">
+          <div>
+            <h2>Suggestions</h2>
+            <p id="match-count" class="subtitle">Loading dictionary…</p>
+          </div>
+          <span id="status-badge" class="badge">Ready</span>
+        </div>
+
+        <p class="hint-text">Tap a word below to fill the active row, then tap tiles to set Green / Yellow / Grey.</p>
+
+        <div id="suggestions-list" class="suggestions-grid"></div>
+
+        <details class="all-matches-drawer">
+          <summary>Show all matching words (<span id="preview-count">0</span>)</summary>
+          <div id="all-matches-list" class="matches-chips"></div>
+        </details>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Non-intrusive, CLS-safe single bottom ad & SEO info below the fold -->
+  <footer class="site-footer">
+    <div class="ad-slot" aria-label="Sponsored">
+      <!-- Replace with Google AdSense / EthicalAds / Carbon snippet when approved -->
+      <span class="ad-placeholder">Ad Space (Non-intrusive 728×90 / 320×50 banner)</span>
+    </div>
+    <section class="seo-about">
+      <h2>About Wordle Solver</h2>
+      <p>
+        Wordle Solver helps you find the best next 5-letter word without guesswork. It follows official
+        Wordle duplicate-letter rules and ranks candidates by expected information gain (Shannon entropy)
+        so you can narrow down answers in fewer turns.
+      </p>
+    </section>
+  </footer>
 
   <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
     <div class="modal-card">
@@ -75,12 +129,9 @@
           <span class="mini-tile yellow">Yellow</span> →
           <span class="mini-tile green">Green</span>
         </li>
-        <li>Press <strong>Enter</strong> (or <strong>Get Suggestions</strong>) to lock the row and see the best next words. Your previous rows stay on the board!</li>
-        <li>You can tap any previous row's tile anytime to fix a color mistake.</li>
+        <li>Known <strong>Green</strong> letters are automatically marked Green on your next row!</li>
+        <li>Press <strong>Enter</strong> to lock the row and update suggestions. Tap any previous row's tile anytime to fix a color.</li>
       </ol>
-      <p class="help-tip">
-        <strong>Use as an App:</strong> On Chrome/Edge desktop or Android, click <em>Install</em>. On iPhone Safari, tap <em>Share → Add to Home Screen</em>.
-      </p>
     </div>
   </div>
 
