@@ -574,9 +574,9 @@ html, body {
   }
 
   .tile {
-    width: min(52px, 14vw, 6.1svh);
-    height: min(52px, 14vw, 6.1svh);
-    font-size: min(1.65rem, 3.8svh);
+    width: min(64px, 17vw, 7.6svh);
+    height: min(64px, 17vw, 7.6svh);
+    font-size: min(1.95rem, 4.4svh);
   }
 
   .mobile-suggestions-bar {
@@ -585,15 +585,15 @@ html, body {
     gap: 8px;
     width: 100%;
     max-width: 500px;
-    padding: 2px 2px;
+    padding: 4px 2px;
     flex-shrink: 0;
   }
 
   .mobile-match-pill {
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     font-weight: 800;
-    padding: 5px 8px;
-    border-radius: 4px;
+    padding: 7px 10px;
+    border-radius: 5px;
     background: rgba(83, 141, 78, 0.22);
     color: #8ce385;
     border: 1px solid rgba(83, 141, 78, 0.45);
@@ -610,7 +610,7 @@ html, body {
   .mobile-suggestions-strip {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     overflow-x: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -621,12 +621,12 @@ html, body {
   }
 
   .mobile-chip {
-    padding: 5px 10px;
-    border-radius: 4px;
+    padding: 7px 12px;
+    border-radius: 5px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -640,7 +640,7 @@ html, body {
   }
 
   .keyboard {
-    gap: 5px;
+    gap: 6px;
     flex-shrink: 0;
   }
 
@@ -653,8 +653,8 @@ html, body {
   }
 
   .kb-key {
-    height: min(46px, 5.8svh);
-    font-size: 0.96rem;
+    height: min(56px, 6.7svh);
+    font-size: 1.05rem;
   }
 
   .suggestions-section {
