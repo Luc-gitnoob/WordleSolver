@@ -1,4 +1,4 @@
-const CACHE_NAME = "wordle-solver-v8";
+const CACHE_NAME = "wordle-solver-v9";
 const STATIC_ASSETS = [
   "/",
   "/static/styles.css",
