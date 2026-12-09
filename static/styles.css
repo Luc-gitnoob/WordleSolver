@@ -559,25 +559,27 @@ html, body {
   }
 
   .board-section {
-    height: calc(100dvh - 54px);
+    min-height: calc(100dvh - 56px);
     width: 100%;
     justify-content: space-between;
     gap: 6px;
+    padding-bottom: env(safe-area-inset-bottom, 4px);
   }
 
   .board-wrap {
     flex: 1;
     min-height: 0;
+    padding: 2px 0;
   }
 
   .tile {
-    width: min(58px, 15vw, 7.5dvh);
-    height: min(58px, 15vw, 7.5dvh);
-    font-size: min(1.8rem, 4.3dvh);
+    width: min(56px, 15vw, 6.9dvh);
+    height: min(56px, 15vw, 6.9dvh);
+    font-size: min(1.75rem, 4.1dvh);
   }
 
   .keyboard {
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
   }
 
@@ -590,8 +592,8 @@ html, body {
   }
 
   .kb-key {
-    height: min(54px, 7.1dvh);
-    font-size: 1rem;
+    height: min(50px, 6.6dvh);
+    font-size: 0.96rem;
   }
 
   .mobile-best-bar {
