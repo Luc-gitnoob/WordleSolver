@@ -70,17 +70,13 @@
           <div id="board" class="board" aria-label="Wordle guesses grid"></div>
         </div>
 
-        <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
-
-        <!-- Mobile-only single best suggestion right below keypad; scroll down for the rest -->
-        <div id="mobile-best-bar" class="mobile-best-bar" aria-label="Top word suggestion">
+        <!-- Mobile-only compact live suggestions strip right above the keyboard -->
+        <div id="mobile-suggestions-bar" class="mobile-suggestions-bar" aria-label="Quick word suggestions">
           <span id="mobile-match-pill" class="mobile-match-pill">…</span>
-          <button id="mobile-best-btn" type="button" class="mobile-best-btn" title="Tap to fill row">
-            <span id="mobile-best-word" class="mobile-best-word">-----</span>
-            <span class="mobile-best-action">Tap to fill</span>
-          </button>
-          <a href="#suggestions-panel" class="mobile-more-link">More ↓</a>
+          <div id="mobile-suggestions-strip" class="mobile-suggestions-strip"></div>
         </div>
+
+        <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
       </section>
 
       <aside id="suggestions-panel" class="suggestions-section" aria-label="Word suggestions">

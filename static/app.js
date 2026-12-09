@@ -20,10 +20,8 @@
   const previewCountEl = document.getElementById("preview-count");
   const statusBadgeEl = document.getElementById("status-badge");
   const mobileMatchPillEl = document.getElementById("mobile-match-pill");
-  const mobileBestBtnEl = document.getElementById("mobile-best-btn");
-  const mobileBestWordEl = document.getElementById("mobile-best-word");
+  const mobileStripEl = document.getElementById("mobile-suggestions-strip");
   const toastEl = document.getElementById("toast");
-  let topSuggestionWord = null;
 
   const undoBtn = document.getElementById("undo-btn");
   const resetBtn = document.getElementById("reset-btn");
@@ -294,20 +292,16 @@
       mobileMatchPillEl.classList.remove("empty");
     }
 
-    // Desktop + below-the-fold suggestions & single mobile top suggestion
+    // Desktop + below-the-fold suggestions & mobile horizontal suggestion strip
     suggestionsEl.innerHTML = "";
+    mobileStripEl.innerHTML = "";
 
     if (!suggestions.length) {
-      topSuggestionWord = null;
-      mobileBestWordEl.textContent = "NONE";
-      mobileBestBtnEl.disabled = true;
       suggestionsEl.innerHTML =
         '<p class="hint-text" style="grid-column: 1 / -1;">No matching words. Check your tile colors or undo a row.</p>';
+      mobileStripEl.innerHTML =
+        '<span class="hint-text">No matches — check colors or tap ↩</span>';
     } else {
-      topSuggestionWord = suggestions[0].word;
-      mobileBestWordEl.textContent = topSuggestionWord.toUpperCase();
-      mobileBestBtnEl.disabled = false;
-
       for (const item of suggestions) {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -324,6 +318,13 @@
         `;
         btn.addEventListener("click", () => fillSuggestionWord(item.word));
         suggestionsEl.appendChild(btn);
+
+        const mChip = document.createElement("button");
+        mChip.type = "button";
+        mChip.className = "mobile-chip";
+        mChip.textContent = item.word;
+        mChip.addEventListener("click", () => fillSuggestionWord(item.word));
+        mobileStripEl.appendChild(mChip);
       }
     }
 
@@ -384,9 +385,6 @@
 
   undoBtn.addEventListener("click", undoRow);
   resetBtn.addEventListener("click", resetGame);
-  mobileBestBtnEl.addEventListener("click", () => {
-    if (topSuggestionWord) fillSuggestionWord(topSuggestionWord);
-  });
 
   themeBtn.addEventListener("click", () => {
     const html = document.documentElement;
