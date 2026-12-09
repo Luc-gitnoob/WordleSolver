@@ -172,33 +172,50 @@
     }
 
     if (key === "BACK") {
-      if (activeRow >= ROWS) return;
-      const cells = grid[activeRow].cells;
-      for (let c = COLS - 1; c >= 0; c--) {
-        if (cells[c].letter) {
-          cells[c].letter = "";
-          cells[c].state = "B";
-          break;
+      if (activeRow < ROWS && getRowWord(activeRow).length > 0) {
+        const cells = grid[activeRow].cells;
+        for (let c = COLS - 1; c >= 0; c--) {
+          if (cells[c].letter) {
+            cells[c].letter = "";
+            cells[c].state = "B";
+            break;
+          }
         }
+        renderBoard();
+        return;
       }
-      renderBoard();
+      if (activeRow > 0) {
+        activeRow -= 1;
+        grid[activeRow].committed = false;
+        grid[activeRow].cells[COLS - 1] = { letter: "", state: "B" };
+        renderBoard();
+        renderKeyboard();
+        fetchSuggestions();
+      }
       return;
     }
 
     if (/^[A-Z]$/.test(key)) {
       if (activeRow >= ROWS) {
-        showToast("Board full — Undo or New");
+        showToast("Board full — Undo or Reset");
         return;
       }
       const cells = grid[activeRow].cells;
+      let filledLen = 0;
       for (let c = 0; c < COLS; c++) {
         if (!cells[c].letter) {
           cells[c].letter = key;
           cells[c].state = defaultStateFor(key, c);
+          filledLen = c + 1;
           break;
         }
+        filledLen = c + 1;
       }
-      renderBoard();
+      if (filledLen === COLS) {
+        commitActiveRow();
+      } else {
+        renderBoard();
+      }
     }
   }
 
@@ -227,7 +244,7 @@
   function fillSuggestionWord(word) {
     const upper = word.toUpperCase();
     if (activeRow >= ROWS) {
-      showToast("All 6 rows used — Undo or New");
+      showToast("All 6 rows used — Undo or Reset");
       return;
     }
     for (let c = 0; c < COLS; c++) {
@@ -237,8 +254,8 @@
         state: defaultStateFor(ch, c)
       };
     }
-    renderBoard();
-    showToast(`Filled ${upper} — tap tiles, then Enter`);
+    commitActiveRow();
+    showToast(`Added ${upper} — tap tiles to set colors`);
   }
 
   async function fetchSuggestions() {
