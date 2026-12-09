@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#121213" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WordleSolver" />
+  <title>Wordle Solver</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="help-btn" class="icon-btn" aria-label="How to use" title="How to use">?</button>
+    </div>
+    <div class="topbar-center">
+      <h1>WORDLE SOLVER</h1>
+    </div>
+    <div class="topbar-right">
+      <button id="install-btn" class="pill-btn hidden" title="Install app">Install</button>
+      <button id="theme-btn" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      <button id="reset-btn" class="pill-btn danger" title="Start a new game">New</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="board-section">
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <div id="board" class="board" aria-label="Wordle guesses grid"></div>
+
+      <div class="board-actions">
+        <button id="undo-btn" class="action-btn secondary" title="Remove last committed row">Undo Row</button>
+        <button id="solve-btn" class="action-btn primary">Get Suggestions ↵</button>
+      </div>
+
+      <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+    </section>
+
+    <aside class="suggestions-section" aria-label="Word suggestions">
+      <div class="panel-header">
+        <div>
+          <h2>Suggestions</h2>
+          <p id="match-count" class="subtitle">Loading dictionary…</p>
+        </div>
+        <span id="status-badge" class="badge">Ready</span>
+      </div>
+
+      <p class="hint-text">Tap a word below to fill the active row, then tap tiles to set Green / Yellow / Grey.</p>
+
+      <div id="suggestions-list" class="suggestions-grid"></div>
+
+      <details class="all-matches-drawer">
+        <summary>Show all matching words (<span id="preview-count">0</span>)</summary>
+        <div id="all-matches-list" class="matches-chips"></div>
+      </details>
+    </aside>
+  </main>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="help-title">How to Use Wordle Solver</h2>
+        <button id="close-help-btn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <ol class="help-steps">
+        <li><strong>Type a 5-letter word</strong> using your keyboard or the on-screen keys (or tap a suggested word).</li>
+        <li><strong>Tap each tile</strong> to cycle its Wordle color:
+          <span class="mini-tile grey">Grey</span> →
+          <span class="mini-tile yellow">Yellow</span> →
+          <span class="mini-tile green">Green</span>
+        </li>
+        <li>Press <strong>Enter</strong> (or <strong>Get Suggestions</strong>) to lock the row and see the best next words. Your previous rows stay on the board!</li>
+        <li>You can tap any previous row's tile anytime to fix a color mistake.</li>
+      </ol>
+      <p class="help-tip">
+        <strong>Use as an App:</strong> On Chrome/Edge desktop or Android, click <em>Install</em>. On iPhone Safari, tap <em>Share → Add to Home Screen</em>.
+      </p>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
