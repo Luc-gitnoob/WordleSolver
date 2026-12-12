@@ -109,3 +109,4 @@ def sitemap_xml(request: Request) -> Response:
 
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+app.mount("/", StaticFiles(directory=str(STATIC_DIR), html=True), name="root_static")

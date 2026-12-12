@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luc-gitnoob.github.io/WordleSolver/sitemap.xml

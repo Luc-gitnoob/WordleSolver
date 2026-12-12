@@ -1,11 +1,13 @@
-const CACHE_NAME = "wordle-solver-v9";
+const CACHE_NAME = "wordle-solver-v10";
 const STATIC_ASSETS = [
-  "/",
-  "/static/styles.css",
-  "/static/app.js",
-  "/manifest.json",
-  "/static/icons/icon-192.png",
-  "/static/icons/icon-512.png"
+  "./",
+  "./styles.css",
+  "./solver.js",
+  "./app.js",
+  "./words.json",
+  "./manifest.json",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {

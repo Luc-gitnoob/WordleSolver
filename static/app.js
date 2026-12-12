@@ -10,6 +10,8 @@
 
   let grid = createEmptyGrid();
   let activeRow = 0;
+  let wordList = null;
+  let wordListPromise = null;
   let deferredInstallPrompt = null;
 
   const boardEl = document.getElementById("board");
@@ -258,28 +260,37 @@
     showToast(`Added ${upper} — tap tiles to set colors`);
   }
 
+  function loadWordList() {
+    if (wordList) return Promise.resolve(wordList);
+    if (!wordListPromise) {
+      wordListPromise = fetch("./words.json")
+        .then((res) => {
+          if (!res.ok) throw new Error(`Dictionary error (${res.status})`);
+          return res.json();
+        })
+        .then((words) => {
+          wordList = words;
+          return words;
+        });
+    }
+    return wordListPromise;
+  }
+
   async function fetchSuggestions() {
     const guesses = getCommittedGuesses();
     statusBadgeEl.textContent = "Solving…";
     statusBadgeEl.classList.remove("empty");
 
     try {
-      const res = await fetch("/api/solve", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guesses, top_n: 12 })
-      });
-      if (!res.ok) {
-        throw new Error(`Server error (${res.status})`);
-      }
-      const data = await res.json();
+      const words = await loadWordList();
+      const data = window.WordleSolver.solve(guesses, words, 12);
       renderSuggestions(data, guesses.length);
     } catch (err) {
       statusBadgeEl.textContent = "Error";
       statusBadgeEl.classList.add("empty");
       mobileMatchPillEl.textContent = "Offline";
       mobileMatchPillEl.classList.add("empty");
-      showToast("Could not reach solver API");
+      showToast("Could not load dictionary");
     }
   }
 
@@ -436,7 +447,7 @@
   });
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
 
   renderBoard();
